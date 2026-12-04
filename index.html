@@ -66,6 +66,11 @@
                         <span>อย่างน้อย 1 คน (เลี่ยงเซิร์ฟกำลังปิด)</span>
                     </label>
 
+                    <label class="checkbox-pill">
+                        <input id="autoJoin" type="checkbox">
+                        <span>เปิด Roblox จอยเซิร์ฟน้อยสุดอัตโนมัติ</span>
+                    </label>
+
                     <label class="select-pill">
                         <span>ดึงสูงสุด</span>
                         <select id="limitSelect">
@@ -76,7 +81,23 @@
                     </label>
                 </div>
 
-      </details>
+                <details class="proxy-settings">
+                    <summary>ตั้งค่า Proxy / Cloudflare Worker URL (สำหรับขึ้นโฮสต์จริง)</summary>
+                    <div class="proxy-settings-body">
+                        <p class="helper-text">
+                            ค่าเริ่มต้นจะใช้ <code>/api</code> จากเซิร์ฟเวอร์นี้ หากอัปโหลดหน้าเว็บขึ้น Static Host (เช่น GitHub Pages / Cloudflare Pages)
+                            ให้นำ URL ของ Cloudflare Worker มาวางที่นี่
+                        </p>
+                        <div class="input-row input-row--compact">
+                            <input
+                                id="apiBaseInput"
+                                type="url"
+                                placeholder="เช่น https://roblox-proxy.your-name.workers.dev (เว้นว่าง = /api)"
+                            >
+                            <button class="btn btn-secondary" id="saveProxyBtn" type="button">บันทึก</button>
+                        </div>
+                    </div>
+                </details>
             </form>
 
             <div class="recent-wrap" id="recentWrap" hidden>
@@ -86,6 +107,21 @@
         </section>
 
         <section class="status-banner" id="statusBanner" hidden aria-live="polite"></section>
+
+        <section class="game-info-card" id="gameInfoCard" hidden>
+            <img class="game-icon" id="gameIcon" src="" alt="" width="84" height="84">
+            <div class="game-meta">
+                <h2 id="gameName">-</h2>
+                <p id="gameCreator"></p>
+                <div class="game-stats">
+                    <span class="stat-chip" id="gamePlaying"></span>
+                    <span class="stat-chip" id="gameMaxPlayers"></span>
+                    <a class="stat-link" id="gamePageLink" href="#" target="_blank" rel="noopener noreferrer">
+                        เปิดหน้าแมพบน Roblox ↗
+                    </a>
+                </div>
+            </div>
+        </section>
 
         <section class="spotlight-card" id="spotlightCard" hidden>
             <div class="spotlight-head">
