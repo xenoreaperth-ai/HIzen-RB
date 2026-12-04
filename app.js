@@ -206,9 +206,16 @@
         </svg>`);
     
     el.gameIcon.addEventListener("error", () => {
-        if (el.gameIcon.dataset.fallbackApplied === "true") return;
-        el.gameIcon.dataset.fallbackApplied = "true";
-        el.gameIcon.src = fallbackGameIcon;
+        const stage = Number(el.gameIcon.dataset.imageFallbackStage || "0");
+        if (stage === 0 && el.gameIcon.dataset.iconFallback) {
+            el.gameIcon.dataset.imageFallbackStage = "1";
+            el.gameIcon.src = el.gameIcon.dataset.iconFallback;
+            return;
+        }
+        if (stage < 2) {
+            el.gameIcon.dataset.imageFallbackStage = "2";
+            el.gameIcon.src = fallbackGameIcon;
+        }
     });
 
     const renderGameInfo = (info, placeId) => {
@@ -228,7 +235,8 @@
                 ? `สูงสุดต่อห้อง: ${info.maxPlayers} คน`
                 : "สูงสุดต่อห้อง: -";
         el.gamePageLink.href = `https://www.roblox.com/games/${encodeURIComponent(placeId)}`;
-        el.gameIcon.dataset.fallbackApplied = "false";
+        el.gameIcon.dataset.imageFallbackStage = "0";
+        el.gameIcon.dataset.iconFallback = info.iconUrl || "";
         el.gameIcon.alt = info.name;
         el.gameIcon.hidden = false;
         el.gameIcon.src = info.coverUrl || info.iconUrl || fallbackGameIcon;
