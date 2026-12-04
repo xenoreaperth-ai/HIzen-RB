@@ -183,7 +183,7 @@
         nextCursor: null
     };
 
-    const fallbackGameIcon = "data:image/webp;base64,UklGRlIDAABXRUJQVlA4WAoAAAAgAAAAPwAAPwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABh";
+    const fallbackGameIcon = "";
     
     el.gameIcon.addEventListener("error", () => {
         const stage = Number(el.gameIcon.dataset.imageFallbackStage || "0");
