@@ -2,6 +2,13 @@
 const ROBLOX_SERVERS_URL = "https://games.roblox.com/v1/games";
 
 export default async function handler(req, res) {
+  if (process.env.API_ENABLED !== "true") {
+    return res.status(503).json({
+      ok: false,
+      message: "API is disabled"
+    });
+  }
+
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "GET") {
