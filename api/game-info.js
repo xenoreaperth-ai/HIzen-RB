@@ -22,13 +22,6 @@ async function getJson(url) {
 }
 
 export default async function handler(req, res) {
-  if (process.env.API_ENABLED === "false") {
-    return res.status(503).json({
-      ok: false,
-      message: "API is disabled"
-    });
-  }
-
   res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
 
   if (req.method !== "GET") {
