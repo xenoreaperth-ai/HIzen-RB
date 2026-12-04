@@ -63,7 +63,6 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json({
-      ok: false,
       data: Array.isArray(body.data) ? body.data : [],
       nextPageCursor: body.nextPageCursor || null,
       previousPageCursor: body.previousPageCursor || null
