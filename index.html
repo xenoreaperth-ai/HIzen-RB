@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Low-Server Finder | HIZEN</title>
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem("hizen-theme");
+                const prefersLight =
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: light)").matches;
+                if ((saved || (prefersLight ? "light" : "dark")) === "light") {
+                    document.documentElement.classList.add("light-theme");
+                }
+            } catch (_) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-accent">HIZEN</span><span class="brand-plain">.FINDER</span>
+        </div>
+        <div class="topbar-actions">
+            <span class="proxy-badge" id="proxyStatus" aria-live="polite">กำลังตรวจ Proxy...</span>
+            <button class="theme-toggle" id="themeToggle" type="button">☀ โหมดสว่าง</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-card">
+            <p class="eyebrow">ROBLOX LOW-PLAYER SERVER FINDER</p>
+            <h1>หาเซิร์ฟเวอร์ Roblox <span class="accent-text">คนน้อยที่สุด</span></h1>
+            <p class="subtitle">
+                วางลิงก์แมพหรือ Place ID ของเกม Roblox ใดก็ได้ เพื่อดึงรายชื่อเซิร์ฟเวอร์สาธารณะที่คนน้อยที่สุด
+                และกดจอยเข้าแมพได้ทันที
+            </p>
+
+            <form class="search-form" id="searchForm">
+                <label class="sr-only" for="placeInput">ลิงก์แมพ Roblox หรือ Place ID</label>
+                <div class="input-row">
+                    <input
+                        id="placeInput"
+                        type="text"
+                        inputmode="url"
+                        autocomplete="off"
+                        placeholder="วางลิงก์แมพ Roblox หรือ Place ID (เช่น 1537690962 หรือ https://www.roblox.com/games/1537690962/...)"
+                        required
+                    >
+                    <button class="btn btn-primary" id="searchBtn" type="submit">
+                        ค้นหาเซิร์ฟเวอร์
+                    </button>
+                </div>
+
+                <div class="options-row">
+                    <label class="checkbox-pill">
+                        <input id="minOnePlayer" type="checkbox" checked>
+                        <span>อย่างน้อย 1 คน (เลี่ยงเซิร์ฟกำลังปิด)</span>
+                    </label>
+
+                    <label class="checkbox-pill">
+                        <input id="autoJoin" type="checkbox">
+                        <span>เปิด Roblox จอยเซิร์ฟน้อยสุดอัตโนมัติ</span>
+                    </label>
+
+                    <label class="select-pill">
+                        <span>ดึงสูงสุด</span>
+                        <select id="limitSelect">
+                            <option value="25">25 ห้อง</option>
+                            <option value="50">50 ห้อง</option>
+                            <option value="100" selected>100 ห้อง</option>
+                        </select>
+                    </label>
+                </div>
+
+                <details class="proxy-settings">
+                    <summary>ตั้งค่า Proxy / Cloudflare Worker URL (สำหรับขึ้นโฮสต์จริง)</summary>
+                    <div class="proxy-settings-body">
+                        <p class="helper-text">
+                            ค่าเริ่มต้นจะใช้ <code>/api</code> จากเซิร์ฟเวอร์นี้ หากอัปโหลดหน้าเว็บขึ้น Static Host (เช่น GitHub Pages / Cloudflare Pages)
+                            ให้นำ URL ของ Cloudflare Worker มาวางที่นี่
+                        </p>
+                        <div class="input-row input-row--compact">
+                            <input
+                                id="apiBaseInput"
+                                type="url"
+                                placeholder="เช่น https://roblox-proxy.your-name.workers.dev (เว้นว่าง = /api)"
+                            >
+                            <button class="btn btn-secondary" id="saveProxyBtn" type="button">บันทึก</button>
+                        </div>
+                    </div>
+                </details>
+            </form>
+
+            <div class="recent-wrap" id="recentWrap" hidden>
+                <span class="recent-label">ค้นหาล่าสุด:</span>
+                <div class="recent-list" id="recentList"></div>
+            </div>
+        </section>
+
+        <section class="status-banner" id="statusBanner" hidden aria-live="polite"></section>
+
+        <section class="game-info-card" id="gameInfoCard" hidden>
+            <img class="game-icon" id="gameIcon" src="" alt="" width="84" height="84">
+            <div class="game-meta">
+                <h2 id="gameName">-</h2>
+                <p id="gameCreator"></p>
+                <div class="game-stats">
+                    <span class="stat-chip" id="gamePlaying"></span>
+                    <span class="stat-chip" id="gameMaxPlayers"></span>
+                    <a class="stat-link" id="gamePageLink" href="#" target="_blank" rel="noopener noreferrer">
+                        เปิดหน้าแมพบน Roblox ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="spotlight-card" id="spotlightCard" hidden>
+            <div class="spotlight-head">
+                <span class="badge-best">แนะนำ: คนน้อยที่สุดที่พบ</span>
+                <span class="spotlight-players" id="bestPlayers"></span>
+            </div>
+
+            <div class="spotlight-metrics" id="bestMetrics"></div>
+
+            <div class="spotlight-actions">
+                <a class="btn btn-primary" id="bestJoinApp" href="#">จอยเข้าแมพทันที (แอป Roblox)</a>
+                <a class="btn btn-secondary" id="bestJoinWeb" href="#" target="_blank" rel="noopener noreferrer">เปิดผ่านเว็บ Roblox</a>
+                <button class="btn btn-ghost" id="bestCopyJob" type="button">คัดลอก JobId</button>
+            </div>
+
+            <p class="caveat-note">
+                หมายเหตุ: หากตัวเกม Roblox เวอร์ชันล่าสุดข้ามค่า <code>gameInstanceId</code> หรือเซิร์ฟเวอร์นั้นเต็ม/ปิดก่อนเข้า ระบบจะพาเข้าเซิร์ฟเวอร์ปกติแทน
+            </p>
+        </section>
+
+        <section class="results-section" id="resultsSection" hidden>
+            <div class="results-header">
+                <h2>รายการเซิร์ฟเวอร์ทั้งหมด (<span id="serverCount">0</span>)</h2>
+                <button class="btn btn-secondary" id="nextPageBtn" type="button" hidden>
+                    โหลดหน้าถัดไป
+                </button>
+            </div>
+
+            <div class="server-grid" id="serverGrid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 HIZEN.FINDER — ใช้ Roblox Public Games API (<code>sortOrder=Asc</code>)</p>
+    </footer>
+</body>
+</html>
