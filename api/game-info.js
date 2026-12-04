@@ -23,16 +23,21 @@ module.exports = async function handler(req, res) {
     const universeId = universeData.universeId;
     if (!universeId) return res.status(404).json({ error: "Universe not found" });
 
-    const [gameResponse, thumbnailResponse] = await Promise.all([
+    const [gameResponse, iconResponse, coverResponse] = await Promise.all([
       fetch(`https://games.roblox.com/v1/games?universeIds=${universeId}`),
-      fetch(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${universeId}&size=150x150&format=Png&isCircular=false`)
+      fetch(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${universeId}&size=150x150&format=Png&isCircular=false`),
+      fetch(`https://thumbnails.roblox.com/v1/games/${universeId}/thumbnails?size=768x432&format=Png&isCircular=false&count=1`)
     ]);
 
     const gameData = gameResponse.ok ? await gameResponse.json() : null;
-    const thumbnailData = thumbnailResponse.ok ? await thumbnailResponse.json() : null;
+    const iconData = iconResponse.ok ? await iconResponse.json() : null;
+    const coverData = coverResponse.ok ? await coverResponse.json() : null;
     const game = gameData && gameData.data && gameData.data[0];
-    const iconUrl = thumbnailData && thumbnailData.data && thumbnailData.data[0]
-      ? thumbnailData.data[0].imageUrl
+    const iconUrl = iconData && iconData.data && iconData.data[0]
+      ? iconData.data[0].imageUrl
+      : null;
+    const coverUrl = coverData && coverData.data && coverData.data[0]
+      ? coverData.data[0].imageUrl
       : null;
 
     return res.status(200).json({
@@ -42,7 +47,8 @@ module.exports = async function handler(req, res) {
       creator: game && game.creator ? game.creator.name : null,
       playing: game ? game.playing : null,
       maxPlayers: game ? game.maxPlayers : null,
-      iconUrl
+      iconUrl,
+      coverUrl
     });
   } catch (error) {
     return res.status(502).json({ error: "Roblox game info API is temporarily unavailable" });
