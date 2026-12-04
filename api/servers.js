@@ -4,14 +4,6 @@ const ROBLOX_SERVERS_URL = "https://games.roblox.com/v1/games";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
-  // API ON/OFF
-  if (process.env.API_ENABLED === "false") {
-    return res.status(503).json({
-      error: "API_DISABLED",
-      message: "HIzen API is currently disabled."
-    });
-  }
-
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });
