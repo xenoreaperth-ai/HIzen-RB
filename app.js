@@ -42,10 +42,20 @@
         placeInput: document.getElementById("placeInput"),
         searchBtn: document.getElementById("searchBtn"),
         minOnePlayer: document.getElementById("minOnePlayer"),
+        autoJoin: document.getElementById("autoJoin"),
         limitSelect: document.getElementById("limitSelect"),
+        apiBaseInput: document.getElementById("apiBaseInput"),
+        saveProxyBtn: document.getElementById("saveProxyBtn"),
         recentWrap: document.getElementById("recentWrap"),
         recentList: document.getElementById("recentList"),
         statusBanner: document.getElementById("statusBanner"),
+        gameInfoCard: document.getElementById("gameInfoCard"),
+        gameIcon: document.getElementById("gameIcon"),
+        gameName: document.getElementById("gameName"),
+        gameCreator: document.getElementById("gameCreator"),
+        gamePlaying: document.getElementById("gamePlaying"),
+        gameMaxPlayers: document.getElementById("gameMaxPlayers"),
+        gamePageLink: document.getElementById("gamePageLink"),
         spotlightCard: document.getElementById("spotlightCard"),
         bestPlayers: document.getElementById("bestPlayers"),
         bestMetrics: document.getElementById("bestMetrics"),
@@ -59,9 +69,14 @@
     };
 
     const getApiBase = () => {
+        const saved = (getStorage(PROXY_KEY) || "").trim().replace(/\/+$/, "");
+        if (saved) return saved;
         if (window.location.protocol === "file:") return "";
         return "/api";
     };
+
+    const savedBase = getStorage(PROXY_KEY) || "";
+    el.apiBaseInput.value = savedBase;
 
     const checkProxyHealth = async () => {
         const base = getApiBase();
@@ -85,6 +100,16 @@
     };
 
     checkProxyHealth();
+
+    el.saveProxyBtn.addEventListener("click", () => {
+        const val = el.apiBaseInput.value.trim().replace(/\/+$/, "");
+        setStorage(PROXY_KEY, val);
+        checkProxyHealth();
+        showStatus(
+            val ? "บันทึก Proxy URL แล้ว: " + val : "รีเซ็ตกลับไปใช้ /api ของเซิร์ฟเวอร์นี้แล้ว",
+            "info"
+        );
+    });
 
     const extractPlaceId = (raw) => {
         const text = (raw || "").trim();
@@ -173,6 +198,32 @@
         placeId: "",
         allServers: [],
         nextCursor: null
+    };
+
+    const renderGameInfo = (info, placeId) => {
+        if (!info || !info.name) {
+            el.gameInfoCard.hidden = true;
+            return;
+        }
+        el.gameInfoCard.hidden = false;
+        el.gameName.textContent = info.name;
+        el.gameCreator.textContent = info.creator ? "ผู้สร้าง: " + info.creator : "";
+        el.gamePlaying.textContent =
+            typeof info.playing === "number"
+                ? `กำลังเล่นทั้งหมด: ${info.playing.toLocaleString("th-TH")} คน`
+                : "กำลังเล่น: -";
+        el.gameMaxPlayers.textContent =
+            typeof info.maxPlayers === "number"
+                ? `สูงสุดต่อห้อง: ${info.maxPlayers} คน`
+                : "สูงสุดต่อห้อง: -";
+        el.gamePageLink.href = `https://www.roblox.com/games/${encodeURIComponent(placeId)}`;
+        if (info.iconUrl) {
+            el.gameIcon.src = info.iconUrl;
+            el.gameIcon.alt = info.name;
+            el.gameIcon.hidden = false;
+        } else {
+            el.gameIcon.hidden = true;
+        }
     };
 
     const getFilteredServers = () => {
@@ -347,6 +398,7 @@
         showStatus("กำลังดึงรายชื่อเซิร์ฟเวอร์ที่คนน้อยที่สุดจาก Roblox...", "info");
         el.spotlightCard.hidden = true;
         el.resultsSection.hidden = true;
+        el.gameInfoCard.hidden = true;
 
         state = { placeId, allServers: [], nextCursor: null };
 
@@ -356,6 +408,7 @@
                 fetchGameInfo(placeId)
             ]);
 
+            renderGameInfo(gameInfo, placeId);
             saveRecent(placeId, gameInfo?.name ? `${gameInfo.name} (${placeId})` : `Place ${placeId}`);
 
             state.allServers = Array.isArray(serverRes.data) ? serverRes.data : [];
@@ -369,7 +422,7 @@
 
             renderServers();
 
-            if (el.autoJoin && el.autoJoin.checked) {
+            if (el.autoJoin.checked) {
                 const best = getFilteredServers()[0];
                 if (best) {
                     window.location.href = buildAppJoinUrl(placeId, best.id);

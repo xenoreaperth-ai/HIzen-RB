@@ -398,7 +398,12 @@ h1 {
 }
 
 .game-icon {
-    display: none !important;
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
 }
 
 .game-meta {
