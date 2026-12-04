@@ -183,6 +183,34 @@
         nextCursor: null
     };
 
+    const fallbackGameIcon = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#101b2b"/>
+              <stop offset="1" stop-color="#071018"/>
+            </linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#55f4ed"/>
+              <stop offset="1" stop-color="#368bff"/>
+            </linearGradient>
+            <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <rect width="256" height="256" rx="42" fill="url(#bg)"/>
+          <circle cx="128" cy="118" r="76" fill="#20d9dc" opacity=".16" filter="url(#blur)"/>
+          <path d="M128 48 195 87v82l-67 39-67-39V87z" fill="none" stroke="url(#glow)" stroke-width="5" opacity=".9"/>
+          <path d="m128 48 67 39-67 40-67-40z" fill="#54e8e7" opacity=".15"/>
+          <path d="M128 127v81m-67-121 67 40 67-40" fill="none" stroke="url(#glow)" stroke-width="4" opacity=".85"/>
+          <path d="M103 103h18v18h-18zm32 0h18v18h-18zm-32 32h18v18h-18zm32 0h18v18h-18z" fill="#bafcff" opacity=".9"/>
+          <text x="128" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#82dfff">ROBLOX</text>
+        </svg>`);
+    
+    el.gameIcon.addEventListener("error", () => {
+        if (el.gameIcon.dataset.fallbackApplied === "true") return;
+        el.gameIcon.dataset.fallbackApplied = "true";
+        el.gameIcon.src = fallbackGameIcon;
+    });
+
     const renderGameInfo = (info, placeId) => {
         if (!info || !info.name) {
             el.gameInfoCard.hidden = true;
@@ -200,13 +228,10 @@
                 ? `สูงสุดต่อห้อง: ${info.maxPlayers} คน`
                 : "สูงสุดต่อห้อง: -";
         el.gamePageLink.href = `https://www.roblox.com/games/${encodeURIComponent(placeId)}`;
-        if (info.iconUrl) {
-            el.gameIcon.src = info.iconUrl;
-            el.gameIcon.alt = info.name;
-            el.gameIcon.hidden = false;
-        } else {
-            el.gameIcon.hidden = true;
-        }
+        el.gameIcon.dataset.fallbackApplied = "false";
+        el.gameIcon.alt = info.name;
+        el.gameIcon.hidden = false;
+        el.gameIcon.src = info.iconUrl || fallbackGameIcon;
     };
 
     const getFilteredServers = () => {
