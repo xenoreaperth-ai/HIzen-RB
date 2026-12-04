@@ -32,24 +32,45 @@ export default {
 
         if (path === "/servers") {
             const placeId = url.searchParams.get("placeId") || "";
-            if (!/^\d+$/.test(placeId)) {
+            if (!/^\\d{1,20}$/.test(placeId)) {
                 return jsonResponse({ error: "Invalid placeId" }, 400);
             }
 
             const rawLimit = url.searchParams.get("limit") || "100";
             const limit = ["10", "25", "50", "100"].includes(rawLimit) ? rawLimit : "100";
-            const cursor = url.searchParams.get("cursor");
-
-            let upstream = `https://games.roblox.com/v1/games/${placeId}/servers/Public?sortOrder=Asc&limit=${limit}&excludeFullGames=true`;
-            if (cursor) {
-                upstream += `&cursor=${encodeURIComponent(cursor)}`;
+            const cursor = url.searchParams.get("cursor") || "";
+            if (cursor.length > 2048) {
+                return jsonResponse({ error: "Invalid cursor" }, 400);
             }
 
-            const resp = await fetch(upstream, {
-                headers: { "User-Agent": "HizenRobloxServerFinder/1.0" }
-            });
-            const text = await resp.text();
-            return jsonResponse(text, resp.status);
+            const upstream = new URL(`https://games.roblox.com/v1/games/${placeId}/servers/Public`);
+            upstream.searchParams.set("sortOrder", "Asc");
+            upstream.searchParams.set("limit", limit);
+            upstream.searchParams.set("excludeFullGames", "true");
+            if (cursor) upstream.searchParams.set("cursor", cursor);
+
+            try {
+                const resp = await fetch(upstream, {
+                    headers: { Accept: "application/json", "User-Agent": "HizenRobloxServerFinder/1.0" }
+                });
+                const data = await resp.json().catch(() => null);
+                if (!resp.ok) {
+                    return jsonResponse({
+                        error: data?.errors?.[0]?.message || "Roblox server request failed",
+                        upstreamStatus: resp.status
+                    }, resp.status === 429 ? 429 : (resp.status >= 500 ? 502 : resp.status));
+                }
+                if (!data || !Array.isArray(data.data)) {
+                    return jsonResponse({ error: "Invalid response from Roblox" }, 502);
+                }
+                return jsonResponse({
+                    data: data.data,
+                    nextPageCursor: data.nextPageCursor || null,
+                    previousPageCursor: data.previousPageCursor || null
+                });
+            } catch (_) {
+                return jsonResponse({ error: "Unable to connect to Roblox Servers API" }, 502);
+            }
         }
 
         if (path === "/game-info") {
