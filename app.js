@@ -44,8 +44,6 @@
         minOnePlayer: document.getElementById("minOnePlayer"),
         autoJoin: document.getElementById("autoJoin"),
         limitSelect: document.getElementById("limitSelect"),
-        apiBaseInput: document.getElementById("apiBaseInput"),
-        saveProxyBtn: document.getElementById("saveProxyBtn"),
         recentWrap: document.getElementById("recentWrap"),
         recentList: document.getElementById("recentList"),
         statusBanner: document.getElementById("statusBanner"),
@@ -69,14 +67,9 @@
     };
 
     const getApiBase = () => {
-        const saved = (getStorage(PROXY_KEY) || "").trim().replace(/\/+$/, "");
-        if (saved) return saved;
         if (window.location.protocol === "file:") return "";
         return "/api";
     };
-
-    const savedBase = getStorage(PROXY_KEY) || "";
-    el.apiBaseInput.value = savedBase;
 
     const checkProxyHealth = async () => {
         const base = getApiBase();
@@ -100,16 +93,6 @@
     };
 
     checkProxyHealth();
-
-    el.saveProxyBtn.addEventListener("click", () => {
-        const val = el.apiBaseInput.value.trim().replace(/\/+$/, "");
-        setStorage(PROXY_KEY, val);
-        checkProxyHealth();
-        showStatus(
-            val ? "บันทึก Proxy URL แล้ว: " + val : "รีเซ็ตกลับไปใช้ /api ของเซิร์ฟเวอร์นี้แล้ว",
-            "info"
-        );
-    });
 
     const extractPlaceId = (raw) => {
         const text = (raw || "").trim();
