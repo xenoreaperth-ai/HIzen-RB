@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   }
 
   const placeId = String(req.query.placeId || "");
-  if (!/^\\d{1,20}$/.test(placeId)) {
+  if (!/^\d{1,20}$/.test(placeId)) {
     return res.status(400).json({ error: "Invalid placeId" });
   }
 
