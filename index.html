@@ -82,7 +82,7 @@
                 </div>
 
                 <details class="proxy-settings">
-                    <summary>ตั้งค่า Proxy / Cloudflare Worker URL (สำหรับขึ้นโฮสต์จริง)</summary>
+                    <summary>ตั้งค่า API URL (สำหรับโฮสต์ภายนอก)</summary>
                     <div class="proxy-settings-body">
                         <p class="helper-text">
                             ค่าเริ่มต้นจะใช้ <code>/api</code> จากเซิร์ฟเวอร์นี้ หากอัปโหลดหน้าเว็บขึ้น Static Host (เช่น GitHub Pages / Cloudflare Pages)
@@ -92,7 +92,7 @@
                             <input
                                 id="apiBaseInput"
                                 type="url"
-                                placeholder="เช่น https://roblox-proxy.your-name.workers.dev (เว้นว่าง = /api)"
+                                placeholder="เช่น https://your-project.vercel.app/api (เว้นว่าง = /api)"
                             >
                             <button class="btn btn-secondary" id="saveProxyBtn" type="button">บันทึก</button>
                         </div>
