@@ -66,7 +66,6 @@ export default async function handler(req, res) {
       : null;
 
     return res.status(200).json({
-      ok: false,
       placeId,
       universeId,
       name: game?.name || null,
