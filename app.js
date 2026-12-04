@@ -46,12 +46,6 @@
         recentWrap: document.getElementById("recentWrap"),
         recentList: document.getElementById("recentList"),
         statusBanner: document.getElementById("statusBanner"),
-        gameInfoCard: document.getElementById("gameInfoCard"),
-        gameIcon: document.getElementById("gameIcon"),
-        gameName: document.getElementById("gameName"),
-        gameCreator: document.getElementById("gameCreator"),
-        gamePlaying: document.getElementById("gamePlaying"),
-        gameMaxPlayers: document.getElementById("gameMaxPlayers"),
         spotlightCard: document.getElementById("spotlightCard"),
         bestPlayers: document.getElementById("bestPlayers"),
         bestMetrics: document.getElementById("bestMetrics"),
@@ -179,44 +173,6 @@
         placeId: "",
         allServers: [],
         nextCursor: null
-    };
-
-    const fallbackGameIcon = "";
-    
-    el.gameIcon.addEventListener("error", () => {
-        const stage = Number(el.gameIcon.dataset.imageFallbackStage || "0");
-        if (stage === 0 && el.gameIcon.dataset.iconFallback) {
-            el.gameIcon.dataset.imageFallbackStage = "1";
-            el.gameIcon.src = el.gameIcon.dataset.iconFallback;
-            return;
-        }
-        if (stage < 2) {
-            el.gameIcon.dataset.imageFallbackStage = "2";
-            el.gameIcon.src = fallbackGameIcon;
-        }
-    });
-
-    const renderGameInfo = (info, placeId) => {
-        if (!info || !info.name) {
-            el.gameInfoCard.hidden = true;
-            return;
-        }
-        el.gameInfoCard.hidden = false;
-        el.gameName.textContent = info.name;
-        el.gameCreator.textContent = info.creator ? "ผู้สร้าง: " + info.creator : "";
-        el.gamePlaying.textContent =
-            typeof info.playing === "number"
-                ? `กำลังเล่นทั้งหมด: ${info.playing.toLocaleString("th-TH")} คน`
-                : "กำลังเล่น: -";
-        el.gameMaxPlayers.textContent =
-            typeof info.maxPlayers === "number"
-                ? `สูงสุดต่อห้อง: ${info.maxPlayers} คน`
-                : "สูงสุดต่อห้อง: -";
-        el.gameIcon.dataset.imageFallbackStage = "0";
-        el.gameIcon.dataset.iconFallback = info.iconUrl || "";
-        el.gameIcon.alt = info.name;
-        el.gameIcon.hidden = false;
-        el.gameIcon.src = info.coverUrl || info.iconUrl || fallbackGameIcon;
     };
 
     const getFilteredServers = () => {
@@ -391,7 +347,6 @@
         showStatus("กำลังดึงรายชื่อเซิร์ฟเวอร์ที่คนน้อยที่สุดจาก Roblox...", "info");
         el.spotlightCard.hidden = true;
         el.resultsSection.hidden = true;
-        el.gameInfoCard.hidden = true;
 
         state = { placeId, allServers: [], nextCursor: null };
 
@@ -401,7 +356,6 @@
                 fetchGameInfo(placeId)
             ]);
 
-            renderGameInfo(gameInfo, placeId);
             saveRecent(placeId, gameInfo?.name ? `${gameInfo.name} (${placeId})` : `Place ${placeId}`);
 
             state.allServers = Array.isArray(serverRes.data) ? serverRes.data : [];
