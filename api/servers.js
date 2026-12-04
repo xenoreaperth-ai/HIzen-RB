@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   }
 
   const placeId = String(req.query.placeId || "");
-  if (!/^\\d+$/.test(placeId)) {
+  if (!/^\d+$/.test(placeId)) {
     return res.status(400).json({ error: "Invalid placeId" });
   }
 
