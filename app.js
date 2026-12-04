@@ -231,7 +231,7 @@
         el.gameIcon.dataset.fallbackApplied = "false";
         el.gameIcon.alt = info.name;
         el.gameIcon.hidden = false;
-        el.gameIcon.src = info.iconUrl || fallbackGameIcon;
+        el.gameIcon.src = info.coverUrl || info.iconUrl || fallbackGameIcon;
     };
 
     const getFilteredServers = () => {
