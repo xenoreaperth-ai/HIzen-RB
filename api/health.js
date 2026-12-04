@@ -1,9 +1,9 @@
 export default function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
-  return res.status(503).json({
-    ok: false,
+  return res.status(200).json({
+    ok: true,
     service: "hizen-roblox-api",
-    message: "API is offline"
+    timestamp: new Date().toISOString()
   });
 }
