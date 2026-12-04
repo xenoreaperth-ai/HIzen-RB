@@ -73,14 +73,14 @@
         try {
             const res = await fetch(base + "/health");
             if (res.ok) {
-                el.proxyStatus.textContent = "Proxy พร้อมใช้งาน";
+                el.proxyStatus.textContent = "ONLINE";
                 el.proxyStatus.className = "proxy-badge proxy-badge--ok";
             } else {
                 throw new Error("HTTP " + res.status);
             }
         } catch (_) {
-            el.proxyStatus.textContent = "เชื่อมต่อ Proxy ไม่ได้";
-            el.proxyStatus.className = "proxy-badge proxy-badge--warn";
+            el.proxyStatus.textContent = "OFFLINE";
+            el.proxyStatus.className = "proxy-badge proxy-badge--err";
         }
     };
 
