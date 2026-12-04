@@ -1,4 +1,3 @@
-
 async function getJson(url) {
   const response = await fetch(url, {
     headers: {
@@ -24,16 +23,6 @@ async function getJson(url) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
-
-  // API ON/OFF
-  if (process.env.API_ENABLED === "false") {
-    res.setHeader("Cache-Control", "no-store");
-
-    return res.status(503).json({
-      error: "API_DISABLED",
-      message: "HIzen API is currently disabled."
-    });
-  }
 
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
