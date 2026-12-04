@@ -398,12 +398,21 @@ h1 {
 }
 
 .game-icon {
-    width: 84px;
-    height: 84px;
-    border-radius: 18px;
+    width: 92px;
+    height: 92px;
+    flex: 0 0 92px;
+    border-radius: 22px;
     object-fit: cover;
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
+    border: 1px solid rgba(83, 226, 226, 0.42);
+    background: linear-gradient(145deg, #132536, #080f18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), 0 0 18px rgba(52, 211, 211, 0.12);
+    display: block;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.game-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 22px rgba(52, 211, 211, 0.2);
 }
 
 .game-meta {
