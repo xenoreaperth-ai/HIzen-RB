@@ -42,7 +42,6 @@
         placeInput: document.getElementById("placeInput"),
         searchBtn: document.getElementById("searchBtn"),
         minOnePlayer: document.getElementById("minOnePlayer"),
-        autoJoin: document.getElementById("autoJoin"),
         limitSelect: document.getElementById("limitSelect"),
         recentWrap: document.getElementById("recentWrap"),
         recentList: document.getElementById("recentList"),
@@ -418,7 +417,7 @@
 
             renderServers();
 
-            if (el.autoJoin.checked) {
+            if (el.autoJoin && el.autoJoin.checked) {
                 const best = getFilteredServers()[0];
                 if (best) {
                     window.location.href = buildAppJoinUrl(placeId, best.id);
