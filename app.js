@@ -352,7 +352,7 @@
     const runSearch = async (overridePlaceId = "") => {
         const sequence = ++searchSequence;
         const placeId = overridePlaceId || extractPlaceId(el.placeInput.value);
-        if (!placeId || !/^\\d{1,20}$/.test(placeId)) {
+        if (!placeId || !/^\d{1,20}$/.test(placeId)) {
             showStatus("ไม่พบ Place ID กรุณาวางลิงก์แมพ Roblox หรือกรอกตัวเลข Place ID ให้ถูกต้อง", "error");
             return;
         }
