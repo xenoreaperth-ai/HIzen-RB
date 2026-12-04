@@ -3,11 +3,6 @@ const ROBLOX_SERVERS_URL = "https://games.roblox.com/v1/games";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
-  return res.status(503).json({
-    ok: false,
-    message: "Servers API is offline"
-  });
-
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });
