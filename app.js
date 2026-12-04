@@ -1,6 +1,5 @@
 (() => {
     const THEME_KEY = "hizen-theme";
-    const PROXY_KEY = "hizen-roblox-api-base";
     const RECENT_KEY = "hizen-roblox-recent-places";
     const root = document.documentElement;
 
@@ -29,12 +28,14 @@
         themeToggle.setAttribute("aria-pressed", String(isLight));
     };
 
-    updateThemeButton();
-    themeToggle.addEventListener("click", () => {
-        const isLight = root.classList.toggle("light-theme");
-        setStorage(THEME_KEY, isLight ? "light" : "dark");
+    if (themeToggle) {
         updateThemeButton();
-    });
+        themeToggle.addEventListener("click", () => {
+            const isLight = root.classList.toggle("light-theme");
+            setStorage(THEME_KEY, isLight ? "light" : "dark");
+            updateThemeButton();
+        });
+    }
 
     const el = {
         proxyStatus: document.getElementById("proxyStatus"),
@@ -71,9 +72,10 @@
             return;
         }
         try {
-            const res = await fetch(base + "/health");
-            if (res.ok) {
-                el.proxyStatus.textContent = "ONLINE";
+            const res = await fetch(base + "/health", { cache: "no-store" });
+            const data = await res.json().catch(() => null);
+            if (res.ok && data?.ok === true) {
+                el.proxyStatus.textContent = "API ONLINE";
                 el.proxyStatus.className = "proxy-badge proxy-badge--ok";
             } else {
                 throw new Error("HTTP " + res.status);
@@ -185,11 +187,11 @@
                 return playing >= minPlayers;
             })
             .sort((a, b) => {
-                const diffPlayers = (a.playing ?? 0) - (b.playing ?? 0);
+                const diffPlayers = Number(a.playing ?? 0) - Number(b.playing ?? 0);
                 if (diffPlayers !== 0) return diffPlayers;
-                const diffPing = (a.ping ?? 9999) - (b.ping ?? 9999);
+                const diffPing = Number(a.ping ?? 9999) - Number(b.ping ?? 9999);
                 if (diffPing !== 0) return diffPing;
-                return (b.fps ?? 0) - (a.fps ?? 0);
+                return Number(b.fps ?? 0) - Number(a.fps ?? 0);
             });
     };
 
@@ -310,7 +312,11 @@
         });
         if (cursor) params.set("cursor", cursor);
 
-        const res = await fetch(`${base}/servers?${params.toString()}`);
+        const res = await fetch(`${base}/servers?${params.toString()}`, {
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+            signal: AbortSignal.timeout(15000)
+        });
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok) {
@@ -320,6 +326,9 @@
             const apiMsg = data.error || data.errors?.[0]?.message;
             throw new Error(apiMsg || `ดึงข้อมูลเซิร์ฟเวอร์ไม่สำเร็จ (HTTP ${res.status})`);
         }
+        if (!data || !Array.isArray(data.data)) {
+            throw new Error("รูปแบบข้อมูลจาก API ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+        }
         return data;
     };
 
@@ -327,7 +336,11 @@
         const base = getApiBase();
         if (!base) return null;
         try {
-            const res = await fetch(`${base}/game-info?placeId=${encodeURIComponent(placeId)}`);
+            const res = await fetch(`${base}/game-info?placeId=${encodeURIComponent(placeId)}`, {
+                headers: { Accept: "application/json" },
+                cache: "no-store",
+                signal: AbortSignal.timeout(10000)
+            });
             if (!res.ok) return null;
             return await res.json();
         } catch (_) {
@@ -335,9 +348,11 @@
         }
     };
 
+    let searchSequence = 0;
     const runSearch = async (overridePlaceId = "") => {
+        const sequence = ++searchSequence;
         const placeId = overridePlaceId || extractPlaceId(el.placeInput.value);
-        if (!placeId) {
+        if (!placeId || !/^\d{1,20}$/.test(placeId)) {
             showStatus("ไม่พบ Place ID กรุณาวางลิงก์แมพ Roblox หรือกรอกตัวเลข Place ID ให้ถูกต้อง", "error");
             return;
         }
@@ -356,6 +371,7 @@
                 fetchGameInfo(placeId)
             ]);
 
+            if (sequence !== searchSequence) return;
             saveRecent(placeId, gameInfo?.name ? `${gameInfo.name} (${placeId})` : `Place ${placeId}`);
 
             state.allServers = Array.isArray(serverRes.data) ? serverRes.data : [];
@@ -376,10 +392,14 @@
                 }
             }
         } catch (err) {
-            showStatus(err.message || "เกิดข้อผิดพลาดในการเชื่อมต่อ", "error");
+            if (sequence === searchSequence) {
+                showStatus(err.name === "TimeoutError" ? "การเชื่อมต่อหมดเวลา กรุณาลองใหม่" : (err.message || "เกิดข้อผิดพลาดในการเชื่อมต่อ"), "error");
+            }
         } finally {
-            el.searchBtn.disabled = false;
-            el.searchBtn.textContent = "ค้นหาเซิร์ฟเวอร์";
+            if (sequence === searchSequence) {
+                el.searchBtn.disabled = false;
+                el.searchBtn.textContent = "ค้นหาเซิร์ฟเวอร์";
+            }
         }
     };
 

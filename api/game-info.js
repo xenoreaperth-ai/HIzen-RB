@@ -3,7 +3,8 @@ async function getJson(url) {
     headers: {
       Accept: "application/json",
       "User-Agent": "HizenRobloxServerFinder/1.0"
-    }
+    },
+    signal: AbortSignal.timeout(12000)
   });
 
   const data = await response.json().catch(() => ({}));
