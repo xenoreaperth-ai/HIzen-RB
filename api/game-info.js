@@ -24,11 +24,6 @@ async function getJson(url) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
 
-  return res.status(503).json({
-    ok: false,
-    message: "Game Info API is offline"
-  });
-
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });
