@@ -137,6 +137,11 @@ html.light-theme .topbar {
     color: var(--warn-text);
 }
 
+.proxy-badge--err {
+    background: var(--err-bg);
+    color: var(--err-text);
+}
+
 .theme-toggle {
     padding: 8px 14px;
     border-radius: 999px;
