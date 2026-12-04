@@ -32,7 +32,7 @@ export default {
 
         if (path === "/servers") {
             const placeId = url.searchParams.get("placeId") || "";
-            if (!/^\\d{1,20}$/.test(placeId)) {
+            if (!/^\d{1,20}$/.test(placeId)) {
                 return jsonResponse({ error: "Invalid placeId" }, 400);
             }
 
