@@ -398,10 +398,10 @@ h1 {
 }
 
 .game-icon {
-    width: 92px;
-    height: 92px;
-    flex: 0 0 92px;
-    border-radius: 22px;
+    width: 160px;
+    height: 90px;
+    flex: 0 0 160px;
+    border-radius: 16px;
     object-fit: cover;
     border: 1px solid rgba(83, 226, 226, 0.42);
     background: linear-gradient(145deg, #132536, #080f18);
