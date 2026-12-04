@@ -401,7 +401,7 @@ h1 {
     width: 84px;
     height: 84px;
     flex: 0 0 84px;
-    border-radius: 18px;
+    border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(83, 226, 226, 0.42);
     background: linear-gradient(145deg, #132536, #080f18);
