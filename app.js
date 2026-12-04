@@ -52,7 +52,6 @@
         gameCreator: document.getElementById("gameCreator"),
         gamePlaying: document.getElementById("gamePlaying"),
         gameMaxPlayers: document.getElementById("gameMaxPlayers"),
-        gamePageLink: document.getElementById("gamePageLink"),
         spotlightCard: document.getElementById("spotlightCard"),
         bestPlayers: document.getElementById("bestPlayers"),
         bestMetrics: document.getElementById("bestMetrics"),
@@ -213,7 +212,6 @@
             typeof info.maxPlayers === "number"
                 ? `สูงสุดต่อห้อง: ${info.maxPlayers} คน`
                 : "สูงสุดต่อห้อง: -";
-        el.gamePageLink.href = `https://www.roblox.com/games/${encodeURIComponent(placeId)}`;
         el.gameIcon.dataset.imageFallbackStage = "0";
         el.gameIcon.dataset.iconFallback = info.iconUrl || "";
         el.gameIcon.alt = info.name;
