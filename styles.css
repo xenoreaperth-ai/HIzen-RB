@@ -924,3 +924,37 @@ html.light-theme .topbar.is-compact {
         overflow: hidden;
     }
 }
+
+
+/* Animated cyan-to-blue gradient for the HIzen brand word only. */
+.brand .brand-accent {
+    display: inline-block;
+    background: linear-gradient(
+        110deg,
+        #55e7ff 0%,
+        #258bff 25%,
+        #1746c8 50%,
+        #36caff 75%,
+        #55e7ff 100%
+    );
+    background-size: 240% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: hizenBrandBlueFlow 4.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 7px rgba(42, 153, 255, 0.22));
+}
+
+@keyframes hizenBrandBlueFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand .brand-accent {
+        animation: none;
+        background-position: 50% 50%;
+    }
+}
