@@ -6,10 +6,37 @@
     // Shrink the header into a floating pill while scrolling down.
     const topbar = document.querySelector(".topbar");
     if (topbar) {
+        let lastScrollY = window.scrollY;
+        let scrollTicking = false;
+        const mobileHeader = window.matchMedia("(max-width: 600px)");
+
         const updateTopbarOnScroll = () => {
-            topbar.classList.toggle("is-compact", window.scrollY > 48);
+            const currentY = window.scrollY;
+            topbar.classList.toggle("is-compact", currentY > 48);
+
+            if (mobileHeader.matches) {
+                const delta = currentY - lastScrollY;
+                if (currentY < 36) {
+                    topbar.classList.remove("is-slide-hidden");
+                } else if (delta > 5) {
+                    topbar.classList.add("is-slide-hidden");
+                } else if (delta < -5) {
+                    topbar.classList.remove("is-slide-hidden");
+                }
+            } else {
+                topbar.classList.remove("is-slide-hidden");
+            }
+
+            lastScrollY = currentY;
+            scrollTicking = false;
         };
-        window.addEventListener("scroll", updateTopbarOnScroll, { passive: true });
+
+        window.addEventListener("scroll", () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateTopbarOnScroll);
+                scrollTicking = true;
+            }
+        }, { passive: true });
         updateTopbarOnScroll();
     }
 
