@@ -18,6 +18,9 @@
                 const delta = currentY - lastScrollY;
                 if (currentY < 36) {
                     topbar.classList.remove("is-slide-hidden");
+                } else if (delta > 14) {
+                    // Keep the header visible during fast flick-scrolling.
+                    topbar.classList.remove("is-slide-hidden");
                 } else if (delta > 5) {
                     topbar.classList.add("is-slide-hidden");
                 } else if (delta < -5) {
