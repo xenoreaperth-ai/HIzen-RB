@@ -761,3 +761,122 @@ html.light-theme .topbar.is-compact {
         background: rgba(245, 250, 255, 0.92);
     }
 }
+
+
+/* Mobile header: stable sizing and smooth compact transition */
+@media (max-width: 600px) {
+    .topbar,
+    .topbar.is-compact {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 11px 4%;
+        gap: 8px;
+        transform: none;
+        border-radius: 0 0 18px 18px;
+        transition:
+            padding 380ms ease,
+            background-color 300ms ease,
+            box-shadow 300ms ease,
+            border-radius 300ms ease;
+    }
+
+    .topbar.is-compact {
+        padding: 7px 4%;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .topbar .brand,
+    .topbar.is-compact .brand {
+        display: block;
+        flex: 0 0 auto;
+        font-size: 15px;
+        line-height: 1.25;
+        white-space: nowrap;
+        transition: font-size 320ms ease, opacity 220ms ease;
+    }
+
+    .topbar.is-compact .brand {
+        font-size: 13px;
+    }
+
+    .topbar .topbar-actions,
+    .topbar.is-compact .topbar-actions {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        transition: gap 320ms ease;
+    }
+
+    .topbar .proxy-badge,
+    .topbar.is-compact .proxy-badge {
+        max-width: min(42vw, 150px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 5px 8px;
+        font-size: 10px;
+        transition: padding 320ms ease, font-size 320ms ease;
+    }
+
+    .topbar .theme-toggle,
+    .topbar.is-compact .theme-toggle {
+        flex: 0 0 auto;
+        padding: 6px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+        transition: padding 320ms ease, font-size 320ms ease;
+    }
+
+    .topbar.is-compact .proxy-badge {
+        max-width: min(38vw, 132px);
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .topbar.is-compact .theme-toggle {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .topbar,
+    .topbar.is-compact {
+        padding-left: 3%;
+        padding-right: 3%;
+        gap: 5px;
+    }
+
+    .topbar .brand,
+    .topbar.is-compact .brand {
+        font-size: 12px;
+    }
+
+    .topbar .proxy-badge,
+    .topbar.is-compact .proxy-badge {
+        max-width: 34vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @media (max-width: 600px) {
+        .topbar,
+        .topbar.is-compact,
+        .topbar .brand,
+        .topbar .topbar-actions,
+        .topbar .proxy-badge,
+        .topbar .theme-toggle {
+            transition: none;
+        }
+    }
+}
