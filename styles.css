@@ -606,33 +606,51 @@ h1 {
 }
 
 
-/* Compact floating pill header */
+/* Smooth compact floating pill header */
 .topbar {
+    width: 100%;
+    margin: 0 auto;
+    transform: translateY(0);
+    transform-origin: top center;
     transition:
-        width 420ms cubic-bezier(.2,.8,.2,1),
-        padding 420ms cubic-bezier(.2,.8,.2,1),
-        border-radius 420ms cubic-bezier(.2,.8,.2,1),
-        margin 420ms cubic-bezier(.2,.8,.2,1),
-        box-shadow 420ms ease,
-        background 300ms ease;
+        width 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 760ms ease,
+        background-color 500ms ease,
+        border-color 500ms ease;
+}
+
+.topbar .brand,
+.topbar .topbar-actions,
+.topbar .proxy-badge,
+.topbar .theme-toggle {
+    transition:
+        font-size 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        gap 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .topbar.is-compact {
     position: sticky;
-    top: 10px;
-    width: fit-content;
-    max-width: calc(100% - 24px);
+    top: 0;
+    width: min(680px, calc(100% - 24px));
+    max-width: 680px;
     margin: 10px auto 0;
-    padding: 8px 14px;
+    padding: 9px 16px;
     gap: 14px;
+    transform: translateY(8px);
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: rgba(8, 11, 10, 0.88);
-    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28), var(--glow);
+    background: rgba(8, 11, 10, 0.9);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24), var(--glow);
 }
 
 html.light-theme .topbar.is-compact {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
 }
 
 .topbar.is-compact .brand {
@@ -659,8 +677,8 @@ html.light-theme .topbar.is-compact {
 
 @media (max-width: 600px) {
     .topbar.is-compact {
-        width: max-content;
-        max-width: calc(100% - 16px);
+        width: calc(100% - 16px);
+        max-width: 520px;
         gap: 8px;
         padding: 7px 10px;
     }
@@ -681,7 +699,11 @@ html.light-theme .topbar.is-compact {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .topbar {
+    .topbar,
+    .topbar .brand,
+    .topbar .topbar-actions,
+    .topbar .proxy-badge,
+    .topbar .theme-toggle {
         transition: none;
     }
 }
