@@ -908,3 +908,19 @@ html.light-theme .topbar.is-compact {
         transition: none;
     }
 }
+
+
+/* Mobile topbar shape: rectangular at the top, oval pill while scrolling. */
+@media (max-width: 600px) {
+    .topbar {
+        border-radius: 14px;
+        border: 1px solid var(--topbar-glass-border, var(--border));
+        overflow: visible;
+    }
+
+    .topbar.is-compact {
+        border-radius: 999px;
+        border: 1px solid var(--topbar-glass-border, var(--border));
+        overflow: hidden;
+    }
+}
