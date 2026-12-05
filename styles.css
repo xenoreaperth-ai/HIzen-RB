@@ -604,3 +604,84 @@ h1 {
         width: 100%;
     }
 }
+
+
+/* Compact floating pill header */
+.topbar {
+    transition:
+        width 420ms cubic-bezier(.2,.8,.2,1),
+        padding 420ms cubic-bezier(.2,.8,.2,1),
+        border-radius 420ms cubic-bezier(.2,.8,.2,1),
+        margin 420ms cubic-bezier(.2,.8,.2,1),
+        box-shadow 420ms ease,
+        background 300ms ease;
+}
+
+.topbar.is-compact {
+    position: sticky;
+    top: 10px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 10px auto 0;
+    padding: 8px 14px;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(8, 11, 10, 0.88);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28), var(--glow);
+}
+
+html.light-theme .topbar.is-compact {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.topbar.is-compact .brand {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.topbar.is-compact .topbar-actions {
+    flex-wrap: nowrap;
+    gap: 7px;
+}
+
+.topbar.is-compact .proxy-badge {
+    padding: 5px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.topbar.is-compact .theme-toggle {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .topbar.is-compact {
+        width: max-content;
+        max-width: calc(100% - 16px);
+        gap: 8px;
+        padding: 7px 10px;
+    }
+
+    .topbar.is-compact .brand {
+        font-size: 13px;
+    }
+
+    .topbar.is-compact .proxy-badge {
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    .topbar.is-compact .theme-toggle {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar {
+        transition: none;
+    }
+}
