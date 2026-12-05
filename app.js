@@ -3,6 +3,16 @@
     const RECENT_KEY = "hizen-roblox-recent-places";
     const root = document.documentElement;
 
+    // Shrink the header into a floating pill while scrolling down.
+    const topbar = document.querySelector(".topbar");
+    if (topbar) {
+        const updateTopbarOnScroll = () => {
+            topbar.classList.toggle("is-compact", window.scrollY > 48);
+        };
+        window.addEventListener("scroll", updateTopbarOnScroll, { passive: true });
+        updateTopbarOnScroll();
+    }
+
     const getStorage = (key) => {
         try {
             return localStorage.getItem(key);
